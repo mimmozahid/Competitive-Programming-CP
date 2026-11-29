@@ -29,9 +29,10 @@ void solve (int tc)
     for (int i = k; i < n; i++)
     {
         int j = i-k-1;
-        ll value = (j<0 ? pre[n]:pre[j]);
-        cnt[value%k]++;
-        ans += cnt[pre[i]%k];
+        if (j < 0) cnt[0]++;
+        else cnt[pre[j]]++;
+        
+        ans += cnt[pre[i]];
     }
     cout << ans << endl;
 }
